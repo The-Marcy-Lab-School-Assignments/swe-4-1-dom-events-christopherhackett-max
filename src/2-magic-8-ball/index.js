@@ -29,3 +29,13 @@ TODO:
   - [ ] generates a random fortune from the fortunes array
   - [ ] shows the fortune in the answer element
 */
+
+const askBtn = document.querySelector('#ask-btn')
+const eightBall = document.querySelector('#eight')
+const answer = document.querySelector('#answer')
+
+askBtn.addEventListener('click', () => {
+  eightBall.style.display = 'none'
+  answer.textContent = fortunes[Math.floor(Math.random() * fortunes.length)]
+  answer.style.display = 'block';
+})

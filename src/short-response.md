@@ -37,6 +37,12 @@ But an error is thrown.
 
 **Your Answer:**
 
+1. This is a `TypeError` because the value of `document.querySelector('#my-button')` is null.
+
+2. Since the `HTML` above references `index.js` before the `button` is created. The `javascript` with run before all of the `HTML` and try to access the element before it is techincally created.
+
+3. Put the `script` tag wth the `javascript` source after all elements are created.
+
 ## Question 2: event.target vs event.currentTarget
 
 Consider this HTML:
@@ -60,6 +66,8 @@ div.addEventListener('click', (event) => {
 When a user clicks the button, both `event.target` and `event.currentTarget` are logged. Explain what each property represents in this scenario and why they might be different.
 
 **Your Answer:**
+
+`event.target` would log button and `event.currentTarget` would log div. This is because `event.target` refers to the element that was clicked and `event.currentTarget` refers to the element the event listener is attached to.
 
 ## Question 3: Creating Elements Dynamically
 
@@ -95,6 +103,16 @@ document.body.append(productCard);
 However, when the page loads and the code is executed, the user isn't able to see the image, product name or product price. What is the issue with this code?
 
 **Your Answer:**
+
+The problem with this code is that `productImage`, `productName` , and `productPrice` arent being **appended**. The only thing being appended is `productCard` itself which at this moment is **empty**. To have everything appear you would need to do: 
+
+```js
+productCard.append(productImage, productName, productPrice)
+
+ //then you can append the product card 
+
+document.body.append(productCard)
+```
 
 
 ## Question 4: Event Delegation and event.target.closest()
@@ -136,6 +154,10 @@ todoList.addEventListener('click', (event) => {
 
 **Your Answer:**
 
+1. `Event Delegation` is the name for this approach, this is better because the alternative is to handle each `li` individually. Meaning an event listener for each li
+
+2. `event.target.closest('li')` means we're targeting the closest `li` (child) that was involved when we clicked the `ul` (parent).
+
 ## Question 5: NodeList
 
 Do some independent learning and reading about the `querySelectorAll()` method. Then, answer these questions:
@@ -144,3 +166,7 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 2. What is the difference between a `NodeList` and an array? Why is it important to know this difference?
 
 **Your Answer:**
+
+1. `querySelector()` is when we select one specific element. `querySelectorAll()` is when we want to select multiple children elements inside of a parent element, this creates a `NodeList`.
+
+2. The difference between a `NodeList` and an array is that, NodeLists are array-like objects not actual arrays and are specific to the `DOM`. It's important to know the difference because, NodeLists are slower and less efficient than arrays.
