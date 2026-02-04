@@ -141,7 +141,7 @@ Your task is to use JavaScript and the DOM to dynamically create the playlist ca
     <li class="playlist-card" data-title="Chill Vibes">
       <img src="./img/playlist-chill.jpg"  alt="Chill Vibes playlist cover" />
       <p>Chill Vibes</p>
-    </li>
+    </li> 
     ```
 - [ ] Add a click event listener to the playlist cards that:
   - [ ] Adds the `"selected"` class on the clicked playlist card
